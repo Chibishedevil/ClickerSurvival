@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://d0f8cyf1m1yxv"]
+
+[ext_resource type="Script" path="res://Camper/Scripts/camper.gd" id="1_cncqw"]
+[ext_resource type="Texture2D" uid="uid://bga27heklv232" path="res://Camper/CamperSprites/playerTEMP.png" id="1_lddse"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0wvar"]
+radius = 9.0
+height = 20.0
+
+[node name="Camper" type="CharacterBody2D"]
+script = ExtResource("1_cncqw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_lddse")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_0wvar")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2.5, 2.5)

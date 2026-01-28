@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0npbygup3xcx"]
+
+[ext_resource type="PackedScene" uid="uid://d0f8cyf1m1yxv" path="res://Camper/CamperScene.tscn" id="1_jldb0"]
+[ext_resource type="PackedScene" uid="uid://dlau3oo0j17ln" path="res://ResourceNodes/ResourceNode.tscn" id="2_3abx6"]
+
+[node name="World" type="Node2D"]
+
+[node name="ResourceNode" parent="." instance=ExtResource("2_3abx6")]
+position = Vector2(495, 224)
+
+[node name="Camper" parent="." instance=ExtResource("1_jldb0")]
+position = Vector2(375, 223)
+
+[connection signal="resource_clicked" from="ResourceNode" to="Camper" method="_on_resource_node_resource_clicked"]

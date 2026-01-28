@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dlau3oo0j17ln"]
+
+[ext_resource type="Texture2D" uid="uid://1747ltf684v2" path="res://ResourceNodes/RNSprites/GatherSpotTEMP.png" id="1_dvlym"]
+[ext_resource type="Script" path="res://ResourceNodes/RNScripts/ResourceNode.gd" id="1_nl5iy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7yni7"]
+
+[node name="ResourceNode" type="Area2D"]
+script = ExtResource("1_nl5iy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-5.96046e-08, -5.96046e-08)
+scale = Vector2(0.833333, 0.833333)
+texture = ExtResource("1_dvlym")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_7yni7")
