@@ -6,7 +6,7 @@
 [node name="World" type="Node2D"]
 
 [node name="ResourceNode" parent="." instance=ExtResource("2_3abx6")]
-position = Vector2(495, 224)
+position = Vector2(436, 237)
 
 [node name="Camper" parent="." instance=ExtResource("1_jldb0")]
 position = Vector2(375, 223)
