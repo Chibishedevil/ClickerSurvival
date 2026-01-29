@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://dasd17nvmibsi"]
+
+[ext_resource type="Script" path="res://UI Menus/Resource Tracker/resource_tracker.gd" id="1_ofmdo"]
+[ext_resource type="Texture2D" uid="uid://1747ltf684v2" path="res://ResourceNodes/RNSprites/GatherSpotTEMP.png" id="2_go3mc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gocf5"]
+content_margin_left = 20.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.16, 0.16, 0.16, 0.713726)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="SystemFont" id="SystemFont_843w4"]
+font_names = PackedStringArray("Monospace")
+font_weight = 600
+generate_mipmaps = true
+multichannel_signed_distance_field = true
+
+[node name="Resource Tracker" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 27.0
+offset_top = 587.0
+offset_right = 176.0
+offset_bottom = 641.0
+script = ExtResource("1_ofmdo")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 15.0
+offset_right = 126.0
+offset_bottom = 47.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gocf5")
+
+[node name="Resource Sprite" type="TextureRect" parent="Panel"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("2_go3mc")
+
+[node name="Resource Count" type="Label" parent="Panel"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = SubResource("SystemFont_843w4")
+theme_override_font_sizes/font_size = 20
+text = "0"

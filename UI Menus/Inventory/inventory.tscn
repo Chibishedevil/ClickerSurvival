@@ -1,0 +1,104 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxw2mk1xmmdin"]
+
+[ext_resource type="Script" path="res://UI Menus/Inventory/inventory.gd" id="1_21e56"]
+
+[sub_resource type="Gradient" id="Gradient_f558h"]
+offsets = PackedFloat32Array(0.675325, 1)
+colors = PackedColorArray(0, 0, 0, 0.847059, 0.08, 0.08, 0.08, 0.886275)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mnmpx"]
+gradient = SubResource("Gradient_f558h")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_d4e2t"]
+colors = PackedColorArray(0.359069, 0.359069, 0.359069, 0.831373, 0.241156, 0.241156, 0.241156, 0.537255)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qifoq"]
+gradient = SubResource("Gradient_d4e2t")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m67dd"]
+texture = SubResource("GradientTexture2D_qifoq")
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[node name="Inventory" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_21e56")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 539.0
+offset_right = 140.0
+offset_bottom = 592.0
+theme_override_colors/icon_normal_color = Color(0.160784, 0.160784, 0.160784, 0.713726)
+theme_override_colors/icon_hover_color = Color(0.125911, 0.125911, 0.125911, 0.713726)
+theme_override_font_sizes/font_size = 12
+text = "Inventory"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 382.0
+offset_top = 564.0
+offset_right = 801.0
+offset_bottom = 635.0
+texture = SubResource("GradientTexture2D_mnmpx")
+
+[node name="GridContainer" type="GridContainer" parent="TextureRect"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 35.0
+offset_right = 604.0
+offset_bottom = 127.0
+theme_override_constants/h_separation = 62
+theme_override_constants/v_separation = 82
+columns = 6
+
+[node name="Slot 1" type="Panel" parent="TextureRect/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_m67dd")
+
+[node name="Slot 2" type="Panel" parent="TextureRect/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_m67dd")
+
+[node name="Slot 3" type="Panel" parent="TextureRect/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_m67dd")
+
+[node name="Slot 4" type="Panel" parent="TextureRect/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_m67dd")
+
+[node name="Slot 5" type="Panel" parent="TextureRect/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_m67dd")
+
+[node name="Slot 6" type="Panel" parent="TextureRect/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_m67dd")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

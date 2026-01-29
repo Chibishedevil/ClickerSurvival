@@ -1,14 +1,36 @@
-[gd_scene load_steps=3 format=3 uid="uid://d0npbygup3xcx"]
+[gd_scene load_steps=6 format=3 uid="uid://d0npbygup3xcx"]
 
+[ext_resource type="Texture2D" uid="uid://dlufrbsw3ij5n" path="res://GrassyTiles.png" id="1_btbyi"]
 [ext_resource type="PackedScene" uid="uid://d0f8cyf1m1yxv" path="res://Camper/CamperScene.tscn" id="1_jldb0"]
 [ext_resource type="PackedScene" uid="uid://dlau3oo0j17ln" path="res://ResourceNodes/ResourceNode.tscn" id="2_3abx6"]
+[ext_resource type="PackedScene" uid="uid://dasd17nvmibsi" path="res://UI Menus/Resource Tracker/resource_tracker.tscn" id="3_1xa1j"]
+[ext_resource type="PackedScene" uid="uid://dxw2mk1xmmdin" path="res://UI Menus/Inventory/inventory.tscn" id="5_gkejh"]
 
 [node name="World" type="Node2D"]
 
+[node name="TEMP BG" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(0.715, 0.7, 1, 0.678431)
+z_index = -10
+position = Vector2(227.75, 101.001)
+scale = Vector2(2.34961, 1.70313)
+texture = ExtResource("1_btbyi")
+
 [node name="ResourceNode" parent="." instance=ExtResource("2_3abx6")]
-position = Vector2(436, 237)
+position = Vector2(318.75, 153.001)
 
 [node name="Camper" parent="." instance=ExtResource("1_jldb0")]
-position = Vector2(375, 223)
+position = Vector2(230.75, 130.001)
+
+[node name="UI Menus" type="CanvasLayer" parent="."]
+
+[node name="Resource Tracker" parent="UI Menus" instance=ExtResource("3_1xa1j")]
+offset_right = 100.0
+offset_bottom = 25.0
+
+[node name="Inventory" parent="UI Menus" instance=ExtResource("5_gkejh")]
 
 [connection signal="resource_clicked" from="ResourceNode" to="Camper" method="_on_resource_node_resource_clicked"]
+[connection signal="resource_clicked" from="ResourceNode" to="UI Menus/Resource Tracker" method="_on_resource_node_resource_clicked"]
+[connection signal="resource_gathered" from="Camper" to="UI Menus/Resource Tracker" method="_on_camper_resource_gathered"]
+[connection signal="resource_gathered" from="Camper" to="UI Menus/Inventory" method="_on_camper_resource_gathered"]
