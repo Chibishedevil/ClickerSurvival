@@ -4,9 +4,6 @@ extends Control
 # To Do:
 # ≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎
 #  ⊹ Update Art for Panel & Resource Icons
-#  ⊹ Visibility troubles, figure out how to solve
-#  ⊹ For some reason the information about the resource is not being passed on
-#    ex: name, description
 # ≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎
 
 @onready var details_panel : PanelContainer = $"Details Panel"
