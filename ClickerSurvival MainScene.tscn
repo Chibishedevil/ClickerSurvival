@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dlufrbsw3ij5n" path="res://GrassyTiles.png" id="1_btbyi"]
 [ext_resource type="PackedScene" uid="uid://d0f8cyf1m1yxv" path="res://Camper/CamperScene.tscn" id="1_jldb0"]
 [ext_resource type="PackedScene" uid="uid://dlau3oo0j17ln" path="res://ResourceNodes/ResourceNode.tscn" id="2_3abx6"]
-[ext_resource type="PackedScene" uid="uid://dasd17nvmibsi" path="res://UI Menus/Resource Tracker/resource_tracker.tscn" id="3_1xa1j"]
 [ext_resource type="PackedScene" uid="uid://dxw2mk1xmmdin" path="res://UI Menus/Inventory/inventory.tscn" id="5_gkejh"]
+[ext_resource type="PackedScene" uid="uid://b3yedu5ve6kwi" path="res://UI Menus/Resource Tracker/resource_gui.tscn" id="6_vh1td"]
 
 [node name="World" type="Node2D"]
 
@@ -24,13 +24,11 @@ position = Vector2(230.75, 130.001)
 
 [node name="UI Menus" type="CanvasLayer" parent="."]
 
-[node name="Resource Tracker" parent="UI Menus" instance=ExtResource("3_1xa1j")]
-offset_right = 100.0
-offset_bottom = 25.0
+[node name="Resource GUI" parent="UI Menus" instance=ExtResource("6_vh1td")]
 
 [node name="Inventory" parent="UI Menus" instance=ExtResource("5_gkejh")]
 
 [connection signal="resource_clicked" from="ResourceNode" to="Camper" method="_on_resource_node_resource_clicked"]
-[connection signal="resource_clicked" from="ResourceNode" to="UI Menus/Resource Tracker" method="_on_resource_node_resource_clicked"]
-[connection signal="resource_gathered" from="Camper" to="UI Menus/Resource Tracker" method="_on_camper_resource_gathered"]
+[connection signal="resource_gathered" from="Camper" to="ResourceNode" method="_on_camper_resource_gathered"]
+[connection signal="resource_gathered" from="Camper" to="UI Menus/Resource GUI" method="_on_camper_resource_gathered"]
 [connection signal="resource_gathered" from="Camper" to="UI Menus/Inventory" method="_on_camper_resource_gathered"]

@@ -15,7 +15,8 @@ var target_object : Area2D
 
 # ≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎
 
-
+func _ready():
+	Globals.set_player_reference(self)
 
 #travels to resource node when clicked
 func _physics_process(_delta):
@@ -27,8 +28,6 @@ func _physics_process(_delta):
 		else:
 			velocity = Vector2.ZERO
 			has_target = false
-			if target_object != null:
-				target_object.queue_free()
 			emit_signal("resource_gathered")
 	else:
 		velocity = Vector2.ZERO

@@ -7,6 +7,12 @@
 
 [node name="ResourceNode" type="Area2D"]
 script = ExtResource("1_nl5iy")
+resource_type = "Green Square"
+resource_name = "Green Square"
+resource_description = "This is a temporary example resource"
+resource_sprite = ExtResource("1_dvlym")
+resource_icon = ExtResource("1_dvlym")
+resource_quantity = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(-5.96046e-08, -5.96046e-08)

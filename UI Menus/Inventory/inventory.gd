@@ -4,7 +4,7 @@ extends Control
 # To Do:
 # ≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎
 #  ⊹ Update Art for Button & Panels
-#  ⊹ Make resource go into inventory slot when gathered
+#  ⊹ Figure out how to make Inventory button for open/close work again
 # ≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎
 
 @onready var inventory_panel : TextureRect = $TextureRect

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dasd17nvmibsi"]
+[gd_scene load_steps=7 format=3 uid="uid://dasd17nvmibsi"]
 
 [ext_resource type="Script" path="res://UI Menus/Resource Tracker/resource_tracker.gd" id="1_ofmdo"]
 [ext_resource type="Texture2D" uid="uid://1747ltf684v2" path="res://ResourceNodes/RNSprites/GatherSpotTEMP.png" id="2_go3mc"]
@@ -17,35 +17,75 @@ corner_radius_bottom_left = 10
 font_names = PackedStringArray("Monospace")
 font_weight = 600
 generate_mipmaps = true
+subpixel_positioning = 0
 multichannel_signed_distance_field = true
 
+[sub_resource type="SystemFont" id="SystemFont_rgdlj"]
+font_names = PackedStringArray("Monospace")
+
+[sub_resource type="LabelSettings" id="LabelSettings_iwus6"]
+font = SubResource("SystemFont_rgdlj")
+
 [node name="Resource Tracker" type="Control"]
-visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = 27.0
-offset_top = 587.0
-offset_right = 176.0
-offset_bottom = 641.0
+offset_left = 2.0
+offset_top = 3.0
+offset_right = 151.0
+offset_bottom = 57.0
+mouse_filter = 1
 script = ExtResource("1_ofmdo")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Resource Panel" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_left = 5.0
 offset_top = 15.0
 offset_right = 126.0
 offset_bottom = 47.0
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_gocf5")
 
-[node name="Resource Sprite" type="TextureRect" parent="Panel"]
+[node name="Resource Icon" type="TextureRect" parent="Resource Panel"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+mouse_filter = 0
 texture = ExtResource("2_go3mc")
 
-[node name="Resource Count" type="Label" parent="Panel"]
+[node name="Resource Count" type="Label" parent="Resource Panel"]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = SubResource("SystemFont_843w4")
 theme_override_font_sizes/font_size = 20
 text = "0"
+
+[node name="Details Panel" type="PanelContainer" parent="."]
+layout_mode = 2
+offset_left = 137.0
+offset_top = -10.0
+offset_right = 487.0
+offset_bottom = 68.0
+mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Details Panel"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 0
+
+[node name="Name" type="Label" parent="Details Panel/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Name:"
+
+[node name="Description" type="Label" parent="Details Panel/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "This is a description of a resource"
+label_settings = SubResource("LabelSettings_iwus6")
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="Resource Panel" to="." method="_on_panel_mouse_entered"]
+[connection signal="mouse_exited" from="Resource Panel" to="." method="_on_panel_mouse_exited"]
