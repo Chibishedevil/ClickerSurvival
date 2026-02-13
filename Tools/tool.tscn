@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://qyc8k0l8unq4"]
+
+[ext_resource type="Texture2D" uid="uid://qefmxpwcu1qv" path="res://Tools/PickAxeTEMP.png" id="1_mx6tk"]
+[ext_resource type="Script" path="res://Tools/tool.gd" id="1_nnuun"]
+
+[sub_resource type="SystemFont" id="SystemFont_sa5vj"]
+font_names = PackedStringArray("Arial Rounded MT")
+generate_mipmaps = true
+multichannel_signed_distance_field = true
+msdf_pixel_range = 8
+
+[node name="Tool" type="Node2D"]
+script = ExtResource("1_nnuun")
+item_type = "Tool"
+tool_name = "Pick Axe"
+tool_description = "+2 resource yeild"
+tool_sprite = ExtResource("1_mx6tk")
+tool_icon = ExtResource("1_mx6tk")
+tool_yeild = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_mx6tk")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+visible = false
+offset_left = -53.0
+offset_top = -67.0
+offset_right = 64.0
+offset_bottom = -23.0
+
+[node name="Label" type="Label" parent="PanelContainer"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_sa5vj")
+theme_override_font_sizes/font_size = 8
+text = "Press up on the arrow keys 
+to add me to your inventory!"
+horizontal_alignment = 1

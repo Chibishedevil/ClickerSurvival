@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3 uid="uid://d2enqsye0w8ot"]
+
+[ext_resource type="Script" path="res://UI Menus/Inventory/inventory_slot.gd" id="1_gjae3"]
+[ext_resource type="Texture2D" uid="uid://qefmxpwcu1qv" path="res://Tools/PickAxeTEMP.png" id="2_i7nwl"]
+
+[sub_resource type="Gradient" id="Gradient_d4e2t"]
+colors = PackedColorArray(0.359069, 0.359069, 0.359069, 0.831373, 0.241156, 0.241156, 0.241156, 0.537255)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qifoq"]
+gradient = SubResource("Gradient_d4e2t")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m67dd"]
+texture = SubResource("GradientTexture2D_qifoq")
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[node name="Slot 1" type="Panel"]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_m67dd")
+script = ExtResource("1_gjae3")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+icon = ExtResource("2_i7nwl")
+icon_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -99.0
+offset_top = 42.0
+offset_right = 106.0
+offset_bottom = 139.0
+
+[node name="Name" type="Label" parent="PanelContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Empty Slot"
+
+[node name="Description" type="Label" parent="PanelContainer"]
+layout_mode = 2
+text = "There's nothing here"
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

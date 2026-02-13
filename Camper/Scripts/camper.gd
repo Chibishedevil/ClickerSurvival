@@ -1,8 +1,16 @@
 extends CharacterBody2D
 #Player Script
 
+# NOTE: For more info on apply_equipment_effect function:
+#       https://www.youtube.com/watch?v=KibibQBhwBM&list=PL8VGDn5bxwDa8sAB-bz_l6aJbT_SnHrID&index=10
 
+# To Do:
 # ≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎
+#  ⊹ Update Art for Panel & Resource Icons
+#  ⊹ Make appy_equipment_effect function more modular for use with other tools
+#    that have different effects
+# ≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎
+
 
 @warning_ignore("unused_signal")
 signal resource_gathered
@@ -12,6 +20,7 @@ var target_position: Vector2 = Vector2.ZERO
 var has_target: bool = false
 
 var target_object : Area2D
+
 
 # ≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎≎
 
@@ -38,3 +47,8 @@ func _on_resource_node_resource_clicked(position, name):
 	target_position = position
 	has_target = true
 	target_object = name
+
+
+func apply_equipment_effect(item):
+	if target_object != null:
+		target_object.resource_quantity += item["yeild"]

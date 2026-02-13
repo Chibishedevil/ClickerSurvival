@@ -18,7 +18,7 @@ signal resources_updated
 signal inventory_updated
 
 @onready var resource_tracker_scene = preload("res://UI Menus/Resource Tracker/resource_tracker.tscn")
-@onready var inventory_slot_scene
+@onready var inventory_slot_scene = preload("res://UI Menus/Inventory/slot.tscn")
 
 # Resource Items Array
 var resources = []
@@ -65,12 +65,12 @@ func spend_resource():
 # Adds item to inventory; returns TRUE if successful
 func add_item(item):
 	for i in range(inventory.size()):
-		if inventory[1] != null and inventory[1]["type"] == item["type"]:
-			inventory[1]["quantity"] += item["quantity"]
+		if inventory[0] != null and inventory[0]["type"] == item["type"]:
+			inventory[0]["quantity"] += item["quantity"]
 			inventory_updated.emit()
 			return true
-		elif inventory[1] == null:
-			inventory[1] = item
+		elif inventory[0] == null:
+			inventory[0] = item
 			inventory_updated.emit()
 			return true
 		return false

@@ -34,7 +34,9 @@ func _ready():
 	if not Engine.is_editor_hint():
 		spawner_sprite.texture = resource_sprite
 
+
 func _process(_delta: float) -> void:
+#   Allows changes to be made while game is running
 	if Engine.is_editor_hint():
 		spawner_sprite.texture = resource_sprite
 
@@ -45,7 +47,9 @@ func _input_event(_viewport, event, _shape_idx):
 		emit_signal("resource_clicked", global_position, self)
 
 
+# Adds resource to global resource dictionary
 func gather_resource():
+#   All resource properties changeable in Inspector Window
 	var item = {
 		"quantity" : resource_quantity,
 		"type" : resource_type,

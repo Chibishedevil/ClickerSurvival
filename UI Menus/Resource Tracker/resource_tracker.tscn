@@ -22,6 +22,7 @@ multichannel_signed_distance_field = true
 
 [sub_resource type="SystemFont" id="SystemFont_rgdlj"]
 font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_iwus6"]
 font = SubResource("SystemFont_rgdlj")
